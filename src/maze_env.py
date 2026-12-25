@@ -2,13 +2,16 @@ import numpy as np
 
 # 0 = free cell, 1 = wall
 DEFAULT_MAZE = [
-    [0, 0, 0, 1, 0, 0],
-    [1, 1, 0, 1, 0, 1],
-    [0, 0, 0, 0, 0, 0],
-    [0, 1, 1, 1, 1, 0],
-    [0, 0, 0, 0, 1, 0],
-    [1, 1, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0],
+    [1, 1, 0, 0, 0, 1, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0],
+    [1, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0],
 ]
+
 
 
 class MazeEnv:
@@ -40,10 +43,15 @@ class MazeEnv:
         self.agent_pos = self.start
         self.steps = 0
 
+
     # ---------- helpers ----------
     def _to_state(self, pos):
         """(row, col) -> single integer index."""
         return pos[0] * self.n_cols + pos[1]
+
+    def _to_pos(self, state):
+        """Integer index -> (row, col). Reverse of _to_state."""
+        return divmod(state, self.n_cols)
 
     def _is_free(self, r, c):
         """True if (r, c) is inside the grid and not a wall."""
